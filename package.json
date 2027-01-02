@@ -3,15 +3,15 @@
     "fr-grocery-mcp": "dist/main.js"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "1.32.2",
-    "linkedom": "0.18.14",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "linkedom": "0.18.15",
     "zod": "4.6.7"
   },
   "description": "Multi-retailer MCP server (Super U, E.Leclerc Drive): search, product pages, cart, slots and comparison for an agent (never places the order)",
   "devDependencies": {
-    "@biomejs/biome": "2.6.3",
-    "@types/node": "26.6.5",
-    "typescript": "7.0.2"
+    "@biomejs/biome": "2.6.12",
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2"
   },
   "engines": {
     "node": ">=26"
