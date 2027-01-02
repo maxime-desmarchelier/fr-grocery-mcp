@@ -2,6 +2,18 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [SemVer](https://semver.org/).
 
+## [0.2.0](https://github.com/maxime-desmarchelier/fr-grocery-mcp/compare/v0.1.1...v0.2.0) (2027-01-02)
+
+
+### Added
+
+* serve MCP over HTTP, fix the Super U booked slot ([#31](https://github.com/maxime-desmarchelier/fr-grocery-mcp/issues/31)) ([1d236ca](https://github.com/maxime-desmarchelier/fr-grocery-mcp/commit/1d236ca5cf37fe3865e739fe8ad6a9b1ee58f437))
+
+
+### Fixed
+
+* **superu:** report a signed-out session instead of using a guest cart ([#34](https://github.com/maxime-desmarchelier/fr-grocery-mcp/issues/34)) ([4b52ee9](https://github.com/maxime-desmarchelier/fr-grocery-mcp/commit/4b52ee9f2b93a89cc4612e175bb4e425c3691646))
+
 ## [0.1.1](https://github.com/maxime-desmarchelier/fr-grocery-mcp/compare/v0.1.0...v0.1.1) (2026-10-26)
 
 
