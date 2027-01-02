@@ -38,6 +38,7 @@ const MINI_CART = /mini-cart/;
 const SESSION_EXPIRED = /créneau arrivé à terme|session.*expir/i;
 const TOTAL_PRODUCTS = /(\d+)\s+produits?/;
 const LOGIN = /se connecter|connexion/i;
+const LOGIN_PAGE_TITLE = /authentication page/i;
 const CART_TITLE = /Mon panier/;
 const SPOKEN_UNIT = /euros? \d+ centimes?/;
 const AMOUNT = /(\d+)(?:,(\d{2}))?\s*€/;
@@ -167,9 +168,13 @@ export function parseSearchPage(status: number, html: string): SearchPage {
   return { csrfToken: csrf(doc), products, total };
 }
 
-/** Signed out, the site silently serves a guest cart, which the user would never see in their account. */
+/**
+ * Signed out, the site silently serves a guest cart, which the user would never see in their account.
+ * Without a store either, it redirects to its login page, with a 200 status.
+ */
 function assertSignedIn(doc: Root): void {
-  if (doc.querySelector("[data-fake-ark-not-authenticated]")) throw new SessionExpiredError(SUPERU_NAME);
+  const loginPage = LOGIN_PAGE_TITLE.test(doc.querySelector("title")?.textContent ?? "");
+  if (loginPage || doc.querySelector("[data-fake-ark-not-authenticated]")) throw new SessionExpiredError(SUPERU_NAME);
 }
 
 export interface CartPage {
