@@ -101,7 +101,14 @@ jobs:
       - name: Verify the npm version
         env:
           VERSION: ${{ steps.version.outputs.version }}
-        run: test "$(npm view "fr-grocery-mcp@$VERSION" version)" = "$VERSION"
+        # A new version takes a few minutes to appear in the registry.
+        run: |
+          for _ in $(seq 1 40); do
+            if [ "$(npm view "fr-grocery-mcp@$VERSION" version --prefer-online 2> /dev/null)" = "$VERSION" ]; then exit 0; fi
+            sleep 15
+          done
+          echo "fr-grocery-mcp@$VERSION is still not visible on npm" >&2
+          exit 1
       - name: Push the image
         env:
           GH_TOKEN: ${{ github.token }}
