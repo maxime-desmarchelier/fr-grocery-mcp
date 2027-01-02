@@ -163,6 +163,11 @@ describe("order conditions", () => {
     assert.deepEqual(parseSlotInfoPage(200, html, TODAY), { bookedSlot: null, nextSlots: [], store: null });
   });
 
+  it("the next available slot is not a booked slot", () => {
+    const html = "<p data-store-description-delivery>Créneau dès Dim. 03/01 à 07h00</p>";
+    assert.equal(parseSlotInfoPage(200, html, TODAY).bookedSlot, null);
+  });
+
   it("full slot without a label", () => {
     const html = `<div data-footer-slots-info='{"drive":{"slotAvailable":false,"slotFull":true},"delivery":"?"}'></div>`;
     const page = parseSlotInfoPage(200, html, TODAY);

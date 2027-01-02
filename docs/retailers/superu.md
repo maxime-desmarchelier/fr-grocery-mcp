@@ -53,7 +53,8 @@ No anti-bot protection is bypassed: the server replays the calls the site makes 
   - `[data-footer-slots-info]`: JSON (HTML entities) `{"drive":{"slotText","slotAvailable","slotFull"},"delivery":{…}}`,
     next slot offered per mode.
   - `.cu-shipping-methods-store`: retailer and store name ("super u", "<store name>").
-  - `[data-store-description-delivery]`: booked slot ("Dim. 25/10 de 08h30 à 09h00") or "Choisir un créneau".
+  - `[data-store-description-delivery]`: booked slot as a time range ("Dim. 25/10 de 08h30 à 09h00"). Without
+    a booking: "Choisir un créneau" or the next available slot ("Créneau dès Dim. 03/01 à 07h00").
 - `GET /panier`, `.cart-minimum-order-amount-block`: `.cart-minimum-amount` "Retrait drive : 50 €",
   "Livraison à domicile : 50 €".
 - The full slot grid (`DeliverySlot-GetDeliverySlotsStore`, `DeliverySlot-GetDeliverySlotsWeb`) needs pickup point
