@@ -119,6 +119,22 @@ Registry; see [docs/releasing.md](docs/releasing.md).
 From a source checkout, use `"command": "node"` and
 `"args": ["/path/to/fr-grocery-mcp/src/main.ts"]` instead. Manual inspection: `npm run inspect` (MCP Inspector).
 
+### Over HTTP
+
+By default the server speaks stdio. To run it next to Chrome on another machine, set `FR_GROCERY_HTTP_PORT`: it then
+serves MCP (Streamable HTTP, stateless) on `/mcp`, and `/healthz` tells whether the process is up (it does not check
+Chrome).
+
+| Variable                        | Effect                                                                                       |
+| ------------------------------- | -------------------------------------------------------------------------------------------- |
+| `FR_GROCERY_HTTP_PORT`          | listening port; enables HTTP instead of stdio                                                |
+| `FR_GROCERY_HTTP_HOST`          | listening address (default `127.0.0.1`)                                                      |
+| `FR_GROCERY_HTTP_ALLOWED_HOSTS` | host names clients use to reach the server, comma-separated, without port (loopback allowed) |
+
+> [!WARNING]
+> There is no authentication: whoever reaches the port can read and change your carts. Keep the default address, or
+> restrict access with a network policy or a firewall. Requests sent by web pages (`Origin` header) are refused.
+
 ## Development
 
 ```sh

@@ -18,6 +18,7 @@ composition.ts ──────────┘  from the configuration to the 
 | `domain/`         | `Money` (cents), `ProductId`, `Quantity`, `Product`, `Promotion` (quantified mechanics, net cost), `SlotTime` (dated slots), `Cart`, `OrderConditions`, `GroceryStore` port and `StoreCapabilities`, errors | pure: no I/O, no dependency |
 | `application/`    | `ShoppingService` (one retailer: cumulative addition, confirmation by read-back), `StoreRegistry`, `listStores`, `compareCarts`                                                                             | knows only the port         |
 | `infrastructure/` | `retailers/*` (adapters + pure parsers), `http/` (`PageHttp`, `ThrottledHttp`, `RetryingStore`), `browser/CdpBrowser`                                                                                       | implements the port         |
+| `interface/http/` | optional Streamable HTTP transport                                                                                                                                                                          | no business logic           |
 | `interface/mcp/`  | tools, input/output schemas, presentation in euros, error translation                                                                                                                                       | no business logic           |
 
 Call chain: MCP tool → `ShoppingService` → `RetryingStore` → adapter → `ThrottledHttp` → Chrome tab.
@@ -58,6 +59,10 @@ on output. A site's decimal prices (Leclerc: `0.93`) are rounded to the cent on 
 functions tested on real pages (`test/fixtures/<retailer>`, reduced and without session data). A site's JSON data
 is validated by a zod schema: an unexpected format gives a `TransientError` "the site may have changed" rather than
 a wrong result.
+
+**stdio by default, HTTP on request.** HTTP mode is stateless: each request gets its own MCP server, all sharing the
+registry, so the single Chrome queue still serializes everything. It has no authentication, hence the loopback default,
+the `Host` allowlist and the refusal of any `Origin`; access control belongs to the network.
 
 **No bypassing.** Human pace (`ThrottledHttp`, delay per retailer), an anti-bot block (`SiteBlockedError`) stops
 instead of retrying, no tool books a slot or places an order.

@@ -129,6 +129,25 @@ describe("loadConfig", () => {
     );
   });
 
+  it("serves over stdio unless an HTTP port is given", () => {
+    assert.equal(loadConfig({}).http, null);
+    assert.deepEqual(loadConfig({ FR_GROCERY_HTTP_PORT: "8080" }).http, {
+      allowedHosts: [],
+      host: "127.0.0.1",
+      port: 8080,
+    });
+    assert.deepEqual(
+      loadConfig({
+        FR_GROCERY_HTTP_ALLOWED_HOSTS: "Grocery.example, grocery",
+        FR_GROCERY_HTTP_HOST: "0.0.0.0",
+        FR_GROCERY_HTTP_PORT: "8080",
+      }).http,
+      { allowedHosts: ["grocery.example", "grocery"], host: "0.0.0.0", port: 8080 },
+    );
+    assert.throws(() => loadConfig({ FR_GROCERY_HTTP_PORT: "0" }), /Invalid configuration/);
+    assert.throws(() => loadConfig({ FR_GROCERY_HTTP_ALLOWED_HOSTS: "a:8080" }), /Invalid configuration/);
+  });
+
   it("rejects an invalid or unreadable configuration", () => {
     const read = (content: string) => () => content;
     assert.throws(() => loadConfig({ FR_GROCERY_CHROME_PORT: "abc" }), /Invalid configuration/);

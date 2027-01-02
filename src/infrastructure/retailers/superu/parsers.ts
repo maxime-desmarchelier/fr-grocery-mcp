@@ -43,7 +43,6 @@ const SPOKEN_UNIT = /euros? \d+ centimes?/;
 const AMOUNT = /(\d+)(?:,(\d{2}))?\s*€/;
 const DRIVE_LABEL = /retrait|drive/i;
 const DELIVERY_LABEL = /livraison/i;
-const PICK_SLOT = /choisir un cr[ée]neau/i;
 
 const clean = (text: string | null | undefined): string => (text ?? "").replace(WHITESPACE, " ").trim();
 
@@ -238,12 +237,18 @@ export function parseSlotInfoPage(status: number, html: string, today: Date): Sl
     clean(e.textContent),
   );
   const store = storeParts.filter(Boolean).join(" ") || null;
-  const booked = clean((wrapper ?? doc).querySelector("[data-store-description-delivery]")?.textContent);
+  const banner = clean((wrapper ?? doc).querySelector("[data-store-description-delivery]")?.textContent);
   return {
-    bookedSlot: booked && !PICK_SLOT.test(booked) ? parseSlotLabel(booked, today) : null,
+    bookedSlot: bookedSlot(banner, today),
     nextSlots: [info.drive, info.delivery].filter((s): s is NextSlot => s !== null),
     store,
   };
+}
+
+/** Only a time range is a booking: the banner also shows "Choisir un créneau" or "Créneau dès Dim. 03/01 à 07h00". */
+function bookedSlot(banner: string, today: Date): SlotTime | null {
+  const slot = parseSlotLabel(banner, today);
+  return slot.start !== null && slot.end !== null ? slot : null;
 }
 
 function parseSlotsJson(

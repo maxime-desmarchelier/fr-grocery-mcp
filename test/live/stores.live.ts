@@ -31,7 +31,7 @@ for (const { id, name, service } of registry.all().filter((s) => !only || only.i
     it("product page: ingredients of a processed product", async () => {
       const { products } = await service.search("spaghetti", 1);
       const details = await service.getProduct(products[0]?.id ?? assert.fail("no product"));
-      assert.match(details.ingredients ?? "", /blé/i);
+      assert.match(details.ingredients ?? "", /bl[ée]/i);
     });
 
     it("conditions: store and structured next slot", async () => {
