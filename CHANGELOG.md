@@ -2,6 +2,13 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [SemVer](https://semver.org/).
 
+## [0.2.1](https://github.com/maxime-desmarchelier/fr-grocery-mcp/compare/v0.2.0...v0.2.1) (2027-01-02)
+
+
+### Fixed
+
+* **superu:** do not read the login page as an empty cart ([#39](https://github.com/maxime-desmarchelier/fr-grocery-mcp/issues/39)) ([17beead](https://github.com/maxime-desmarchelier/fr-grocery-mcp/commit/17beead7853b2aa23a286bf5ebea3dca20cb0a9d))
+
 ## [0.2.0](https://github.com/maxime-desmarchelier/fr-grocery-mcp/compare/v0.1.1...v0.2.0) (2027-01-02)
 
 
