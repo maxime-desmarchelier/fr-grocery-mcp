@@ -1,7 +1,7 @@
 # Instructions for coding agents
 
-Multi-retailer MCP server (E.Leclerc Drive, Super U) in TypeScript, run natively by Node 26 in development. `npm run build`
-compiles `src/` to JavaScript in `dist/` for the private container image. Nothing is published to npm.
+Multi-retailer MCP server (E.Leclerc Drive, Super U) in TypeScript, run natively by Node 26 in development. `prepack`
+compiles `src/` to JavaScript in `dist/` for npm and the container image; never publish raw TypeScript.
 Read `docs/architecture.md`; for a new retailer, `docs/adding-a-retailer.md`.
 
 ## Commands
