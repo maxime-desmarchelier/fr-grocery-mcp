@@ -234,5 +234,8 @@ describe("blocking states", () => {
   it("expired session", () => {
     assert.throws(() => parseSearchPage(200, "<p>Votre créneau arrivé à terme</p>"), SessionExpiredError);
     assert.throws(() => parseCartPage(200, "<a>Se connecter</a>"), SessionExpiredError);
+    const guest = `<button data-fake-ark-not-authenticated="">Se connecter</button>${fixture("cart.html")}`;
+    assert.throws(() => parseCartPage(200, guest), SessionExpiredError, "a guest cart is not the user's cart");
+    assert.throws(() => parseMinimumOrder(200, guest), SessionExpiredError);
   });
 });

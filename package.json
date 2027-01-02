@@ -34,12 +34,7 @@
     "super-u"
   ],
   "license": "MIT",
-  "mcpName": "io.github.maxime-desmarchelier/fr-grocery-mcp",
   "name": "fr-grocery-mcp",
-  "publishConfig": {
-    "access": "public",
-    "registry": "https://registry.npmjs.org"
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/maxime-desmarchelier/fr-grocery-mcp.git"
@@ -54,7 +49,6 @@
     "inspect": "npx -y @modelcontextprotocol/inspector node src/main.ts",
     "lint": "biome check .",
     "prepack": "npm run build",
-    "smoke:package": "node scripts/smoke-package.ts dist/main.js",
     "start": "node src/main.ts",
     "test": "node --test --test-force-exit --test-reporter=spec \"test/{unit,contract,integration}/**/*.test.ts\"",
     "test:coverage": "node --test --test-force-exit --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-exclude=\"src/main.ts\" --test-coverage-lines=90 --test-coverage-branches=85 \"test/{unit,contract,integration}/**/*.test.ts\"",
@@ -62,5 +56,6 @@
     "typecheck": "tsc -p ."
   },
   "type": "module",
-  "version": "0.1.1"
+  "version": "0.1.1",
+  "private": true
 }

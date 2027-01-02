@@ -167,6 +167,11 @@ export function parseSearchPage(status: number, html: string): SearchPage {
   return { csrfToken: csrf(doc), products, total };
 }
 
+/** Signed out, the site silently serves a guest cart, which the user would never see in their account. */
+function assertSignedIn(doc: Root): void {
+  if (doc.querySelector("[data-fake-ark-not-authenticated]")) throw new SessionExpiredError(SUPERU_NAME);
+}
+
 export interface CartPage {
   readonly lines: readonly CartLine[];
   readonly total: Money | null;
@@ -177,6 +182,7 @@ export interface CartPage {
 export function parseCartPage(status: number, html: string): CartPage {
   assertNotBlocked(status, html);
   const doc = parse(html);
+  assertSignedIn(doc);
   const rows = [...doc.querySelectorAll("li.cart-row")];
   if (rows.length === 0 && LOGIN.test(html) && !CART_TITLE.test(html)) {
     throw new SessionExpiredError(SUPERU_NAME);
@@ -208,6 +214,7 @@ function csrf(doc: Root): string | null {
 export function parseMinimumOrder(status: number, html: string): MinimumOrder[] {
   assertNotBlocked(status, html);
   const doc = parse(html);
+  assertSignedIn(doc);
   const amounts = [...doc.querySelectorAll(".cart-minimum-amount")].map((e) => clean(e.textContent));
   const find = (label: RegExp) => {
     const m = amounts.find((a) => label.test(a))?.match(AMOUNT);

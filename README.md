@@ -97,27 +97,25 @@ the file. The Super U store is chosen on coursesu.com.
 
 ## Usage
 
-The server is distributed as the `fr-grocery-mcp` npm package and runs locally over stdio. Claude Code (`.mcp.json`):
+From a source checkout, over stdio. Claude Code (`.mcp.json`):
 
 ```json
 {
   "mcpServers": {
     "fr-grocery-mcp": {
-      "command": "npx",
-      "args": ["-y", "fr-grocery-mcp@latest"],
+      "command": "node",
+      "args": ["/path/to/fr-grocery-mcp/src/main.ts"],
       "env": { "FR_GROCERY_CONFIG": "/path/to/fr-grocery-mcp.json" }
     }
   }
 }
 ```
 
-Pin an exact version (for example `fr-grocery-mcp@0.2.0`) instead of `@latest` for a reproducible setup. The same
-package is described in the [official MCP Registry](https://registry.modelcontextprotocol.io/) by
-`io.github.maxime-desmarchelier/fr-grocery-mcp`. Each release is published on npm, GitHub Releases and the MCP
-Registry; see [docs/releasing.md](docs/releasing.md).
+Manual inspection: `npm run inspect` (MCP Inspector).
 
-From a source checkout, use `"command": "node"` and
-`"args": ["/path/to/fr-grocery-mcp/src/main.ts"]` instead. Manual inspection: `npm run inspect` (MCP Inspector).
+Each release also builds a private container image, `ghcr.io/maxime-desmarchelier/fr-grocery-mcp:X.Y.Z` (see
+[docs/releasing.md](docs/releasing.md)). It reaches Chrome on `127.0.0.1`: run both in the same pod. The npm package
+stopped at 0.1.1.
 
 ### Over HTTP
 

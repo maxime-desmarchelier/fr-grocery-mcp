@@ -44,7 +44,7 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: read
-      id-token: write
+      packages: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -59,45 +59,17 @@ jobs:
         env:
           RELEASE_TAG: ${{ inputs.tag || needs.release-please.outputs.tag_name }}
       - run: npm run test:coverage
-      - name: Read the release version
-        id: version
+      - name: Build the image
         env:
           RELEASE_TAG: ${{ inputs.tag || needs.release-please.outputs.tag_name }}
-        run: echo "version=${RELEASE_TAG#v}" >> "$GITHUB_OUTPUT"
-      - name: Pack the npm artifact
-        run: npm pack --pack-destination "$RUNNER_TEMP"
-      - name: Install the packed artifact
-        env:
-          VERSION: ${{ steps.version.outputs.version }}
-        # zizmor: ignore[adhoc-packages] Installing the local release tarball is the package smoke test.
-        run: npm install --prefix "$RUNNER_TEMP/fr-grocery-smoke" --ignore-scripts --omit=dev "$RUNNER_TEMP/fr-grocery-mcp-$VERSION.tgz"
-      - name: Smoke test the packed MCP server
-        run: node scripts/smoke-package.ts "$RUNNER_TEMP/fr-grocery-smoke/node_modules/.bin/fr-grocery-mcp"
-      - name: Check whether this npm version already exists
-        id: npm
-        env:
-          VERSION: ${{ steps.version.outputs.version }}
         run: |
-          if npm view "fr-grocery-mcp@$VERSION" version --json > /dev/null 2>&1; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Publish to npm with trusted publishing
-        if: steps.npm.outputs.exists == 'false'
-        run: npm publish --access public --provenance
-      - name: Verify the npm version
+          echo "IMAGE=ghcr.io/$GITHUB_REPOSITORY:${RELEASE_TAG#v}" >> "$GITHUB_ENV"
+          docker build --tag "ghcr.io/$GITHUB_REPOSITORY:${RELEASE_TAG#v}" .
+      - name: Smoke test the image
+        run: scripts/smoke-image.sh "$IMAGE"
+      - name: Push the image
         env:
-          VERSION: ${{ steps.version.outputs.version }}
-        run: test "$(npm view "fr-grocery-mcp@$VERSION" version)" = "$VERSION"
-      - name: Download the pinned MCP publisher
+          GH_TOKEN: ${{ github.token }}
         run: |
-          curl --fail --location --silent --show-error \
-            --output "$RUNNER_TEMP/mcp-publisher.tar.gz" \
-            "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.5/mcp-publisher_linux_amd64.tar.gz"
-          echo "2d151ac57275c9a6684d9d22b1cba81058bab195ea0a162e8fce3c6a5ec32812  $RUNNER_TEMP/mcp-publisher.tar.gz" | shasum --algorithm 256 --check
-          tar --extract --gzip --file "$RUNNER_TEMP/mcp-publisher.tar.gz" mcp-publisher
-      - name: Authenticate to the MCP Registry with GitHub OIDC
-        run: ./mcp-publisher login github-oidc
-      - name: Publish to the MCP Registry
-        run: ./mcp-publisher publish
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE"
