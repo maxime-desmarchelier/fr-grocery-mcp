@@ -29,7 +29,11 @@ jobs:
       - run: npm ci
       # Same linters and hygiene checks as the git hook.
       - run: mise x -- hk check --all
+        env:
+          # pinact: anonymous API calls share the rate limit of the runner's address
+          GITHUB_TOKEN: ${{ github.token }}
       - run: npm run check:release
       - run: npm run test:coverage
+      - run: npm pack --dry-run
       - run: docker build --tag fr-grocery-mcp:ci .
       - run: scripts/smoke-image.sh fr-grocery-mcp:ci
