@@ -65,5 +65,6 @@ No anti-bot protection is bypassed: the server replays the calls the site makes 
 - "Votre choix de créneau arrive à terme" dialog: blocks the page, to renew or close before any addition.
 - Signed out: the site keeps working with a guest cart. `[data-fake-ark-not-authenticated]` (the "Se connecter" button
   of the header) on `/panier` gives a `SessionExpiredError`, for the cart and the order conditions. Search and product
-  pages still work.
+  pages still work. Without a selected store, `/panier` redirects to the login page (title "Authentication page", HTTP 200):
+  same error.
 - Expired session: handled as `SessionExpiredError`.
