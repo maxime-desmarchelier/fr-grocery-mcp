@@ -56,6 +56,9 @@ jobs:
           cache: false
       - run: npm ci
       - run: mise x -- hk check --all
+        env:
+          # pinact: anonymous API calls share the rate limit of the runner's address
+          GITHUB_TOKEN: ${{ github.token }}
       - run: npm run check:release
         env:
           RELEASE_TAG: ${{ inputs.tag || needs.release-please.outputs.tag_name }}
